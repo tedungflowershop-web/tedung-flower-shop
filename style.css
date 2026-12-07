@@ -39,3 +39,62 @@ body {
         aspect-ratio: 1 / 1;
     }
 }
+
+.pencarian {
+    width: 100%;
+    max-width: 500px;
+    margin: 25px auto;
+    padding: 0 10px;
+}
+
+.pencarian input {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #e8a1b5;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+}
+
+.pencarian input:focus {
+    border-color: #d45b83;
+}
+
+.pencarian {
+    display: flex;
+    align-items: center;
+    width: 60%;
+    margin: 30px auto;
+    border: 2px solid #d45b87;
+    border-radius: 30px;
+    background: white;
+    overflow: hidden;
+}
+
+.pencarian input {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.pencarian button {
+    border: none;
+    background: white;
+    color: #d45b87;
+    font-size: 24px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+.pencarian button:hover {
+    background: #ffe0eb;
+}
+
+@media (max-width: 600px) {
+    .pencarian {
+        width: 90%;
+    }
+}
+
