@@ -98,3 +98,183 @@ body {
     }
 }
 
+.kategori {
+    margin: 20px auto;
+    text-align: center;
+}
+
+.kategori label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.kategori select {
+    padding: 12px;
+    width: 60%;
+    border: 2px solid #d45b87;
+    border-radius: 20px;
+    font-size: 16px;
+    background: white;
+}
+
+@media (max-width: 600px) {
+    .kategori select {
+        width: 90%;
+    }
+}
+
+body {
+    background: #fff0f5;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+}
+
+header {
+    padding: 25px;
+    background: #f8c8dc;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.pencarian {
+    display: flex;
+    max-width: 600px;
+    margin: 20px auto;
+    background: white;
+    border: 2px solid #d45b87;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.pencarian input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.pencarian button {
+    border: none;
+    background: white;
+    color: #d45b87;
+    font-size: 25px;
+    padding: 0 18px;
+    cursor: pointer;
+}
+
+#pilihKategori {
+    padding: 12px;
+    width: 90%;
+    max-width: 400px;
+    border: 2px solid #d45b87;
+    border-radius: 20px;
+    background: white;
+    margin-bottom: 25px;
+}
+
+.galeri {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.produk-card {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.produk-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.produk-card h3 {
+    font-size: 18px;
+}
+
+.produk-card p {
+    color: #d45b87;
+    font-weight: bold;
+}
+
+.pilihan {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.jumlah {
+    width: 60px;
+    padding: 7px;
+}
+
+.tombol-pesan {
+    margin: 30px auto;
+    padding: 15px 25px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tombol-pesan:hover {
+    background: #1da851;
+}
+
+@media (max-width: 600px) {
+    .galeri {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .produk-card {
+        padding: 8px;
+    }
+
+    .produk-card img {
+        height: 150px;
+    }
+
+    .produk-card h3 {
+        font-size: 14px;
+    }
+}
+
+.request-pesanan {
+    max-width: 600px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.request-pesanan textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px;
+    border: 2px solid #d45b87;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    resize: vertical;
+}
+
+
+
+

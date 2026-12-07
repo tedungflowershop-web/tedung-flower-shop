@@ -1,39 +1,214 @@
 
-const kolomCari = document.getElementById("cariProduk");
-const tombolCari = document.getElementById("tombolCari");
-const hapusCari = document.getElementById("hapusCari");
-const produk = document.querySelectorAll(".produk");
+const NOMOR_WA = "6285963105399";
 
-// Fungsi pencarian
-function cariProduk() {
+const galeri = document.getElementById("galeri");
+const kolomCari = document.getElementById("cariProduk");
+const pilihKategori = document.getElementById("pilihKategori");
+const hapusCari = document.getElementById("hapusCari");
+const formPesanan = document.getElementById("formPesanan");
+
+let semuaProduk = [];
+
+// Mengambil data produk
+async function muatProduk() {
+
+    try {
+        const response = await fetch("products.json");
+
+        if (!response.ok) {
+            throw new Error("Gagal mengambil data produk");
+        }
+
+        semuaProduk = await response.json();
+
+        buatKategori();
+        tampilkanProduk();
+
+    } catch (error) {
+        galeri.textContent =
+            "Produk gagal dimuat. Periksa file products.json.";
+        console.error(error);
+    }
+}
+
+// Membuat kategori secara otomatis
+function buatKategori() {
+
+    const kategori = [
+        ...new Set(semuaProduk.map(p => p.category))
+    ];
+
+    kategori.forEach(function(jenis) {
+
+        const option = document.createElement("option");
+
+        option.value = jenis;
+        option.textContent = jenis;
+
+        pilihKategori.appendChild(option);
+
+    });
+}
+
+// Menampilkan produk
+function tampilkanProduk() {
 
     const kataKunci = kolomCari.value.toLowerCase();
+    const jenis = pilihKategori.value;
 
-    produk.forEach(function(item) {
+    const hasil = semuaProduk.filter(function(p) {
 
-        const namaProduk = item.textContent.toLowerCase();
+        const cocokNama =
+            p.name.toLowerCase().includes(kataKunci);
 
-        if (namaProduk.includes(kataKunci)) {
-            item.style.display = "block";
-        } else {
-            item.style.display = "none";
-        }
+        const cocokKategori =
+            jenis === "semua" || p.category === jenis;
+
+        return cocokNama && cocokKategori;
+
+    });
+
+    galeri.innerHTML = "";
+
+    if (hasil.length === 0) {
+        galeri.textContent = "Produk tidak ditemukan.";
+        return;
+    }
+
+    hasil.forEach(function(p) {
+
+        const kartu = document.createElement("div");
+
+        kartu.className = "produk-card";
+
+        kartu.innerHTML = `
+            <img src="${p.image}" alt="${p.name}">
+
+            <h3>${p.name}</h3>
+
+            <p>
+                Rp${p.price.toLocaleString("id-ID")}
+            </p>
+
+            <div class="pilihan">
+
+                <label>
+                    <input
+                        type="checkbox"
+                        class="pilih-produk"
+                        value="${p.id}"
+                    >
+                    Pilih
+                </label>
+
+                <input
+                    type="number"
+                    class="jumlah"
+                    min="1"
+                    value="1"
+                    aria-label="Jumlah ${p.name}"
+                >
+
+            </div>
+        `;
+
+        galeri.appendChild(kartu);
 
     });
 
 }
 
-// Tombol search
-tombolCari.addEventListener("click", cariProduk);
+// Pencarian
+kolomCari.addEventListener("input", tampilkanProduk);
 
-// Pencarian langsung saat mengetik
-kolomCari.addEventListener("input", cariProduk);
+// Filter kategori
+pilihKategori.addEventListener("change", tampilkanProduk);
 
-// Tombol hapus X
+// Hapus pencarian
 hapusCari.addEventListener("click", function() {
 
     kolomCari.value = "";
-
-    cariProduk();
+    tampilkanProduk();
 
 });
+
+// Mengirim pesanan ke WhatsApp
+formPesanan.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const pilihan = document.querySelectorAll(
+        ".produk-card"
+    );
+
+    let daftarPesanan = [];
+    let total = 0;
+
+    pilihan.forEach(function(kartu) {
+
+        const checkbox = kartu.querySelector(".pilih-produk");
+
+        if (checkbox.checked) {
+
+            const produk = semuaProduk.find(
+                p => String(p.id) === checkbox.value
+            );
+
+            const jumlah = Math.max(
+                1,
+                parseInt(kartu.querySelector(".jumlah").value) || 1
+            );
+
+            const subtotal = produk.price * jumlah;
+
+            total += subtotal;
+
+            const linkFoto = new URL(
+                produk.image,
+                window.location.href
+            ).href;
+
+            daftarPesanan.push(
+                `${produk.name}\n` +
+                `Jumlah: ${jumlah}\n` +
+                `Harga: Rp${produk.price.toLocaleString("id-ID")}\n` +
+                `Subtotal: Rp${subtotal.toLocaleString("id-ID")}\n` +
+                `Foto produk: ${linkFoto}`
+            );
+
+        }
+
+    });
+
+    if (daftarPesanan.length === 0) {
+
+        alert("Silakan pilih minimal satu produk!");
+
+        return;
+    }
+
+    
+const catatan = requestPesanan.value.trim();
+
+const pesan =
+    "Halo Tedung Flower Shop! 🌸\n\n" +
+    "Saya ingin memesan:\n\n" +
+    daftarPesanan.join("\n\n") +
+    "\n\n----------------------\n" +
+    `TOTAL: Rp${total.toLocaleString("id-ID")}\n\n` +
+    "REQUEST KHUSUS:\n" +
+    (catatan || "Tidak ada request khusus") +
+    "\n\nTerima kasih!";
+
+const linkWA =
+    "https://wa.me/" + NOMOR_WA +
+    "?text=" + encodeURIComponent(pesan);
+
+window.open(linkWA, "_blank");
+const requestPesanan =
+    document.getElementById("requestPesanan");
+
+});
+
+// Jalankan website
+muatProduk();

@@ -1,0 +1,31 @@
+
+[
+  {
+    "id": 1,
+    "name": "Bucket Bunga Mawar",
+    "category": "Buket Mawar",
+    "price": 50000,
+    "image": "bucket (1).jpeg"
+  },
+  {
+    "id": 2,
+    "name": "Bucket Bunga Lily",
+    "category": "Buket Lily",
+    "price": 65000,
+    "image": "bucket (2).jpeg"
+  },
+  {
+    "id": 3,
+    "name": "Bucket Bunga Tulip",
+    "category": "Buket Tulip",
+    "price": 75000,
+    "image": "bucket (3).jpeg"
+  },
+  {
+    "id": 4,
+    "name": "Bucket Bunga Matahari",
+    "category": "Buket Matahari",
+    "price": 55000,
+    "image": "bucket (4).jpeg"
+  }
+]

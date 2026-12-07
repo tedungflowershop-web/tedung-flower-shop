@@ -4,7 +4,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Tedung Flower Shop</title>
 
@@ -13,69 +14,62 @@
 
 <body>
 
-    <h1>SELAMAT DATANG!</h1>
+    <header>
+        <h1>🌸 TEDUNG FLOWER SHOP</h1>
+        <p>Temukan buket bunga favoritmu!</p>
+    </header>
 
-    <h2>Website Tedung Flower Shop</h2>
+    <main>
 
-    <h3>Bucket Bunga - Rp50.000</h3>
+        <h2>Katalog Produk</h2>
 
-    <a href="https://wa.me/6285963105399"
-       target="_blank"
-       style="background-color: #25D366;
-       color: white;
-       padding: 10px 16px;
-       text-decoration: none;
-       border-radius: 5px;
-       font-family: sans-serif;">
-       Beli via WhatsApp
-    </a>
+        <div class="pencarian">
+            <input
+                type="text"
+                id="cariProduk"
+                placeholder="Cari nama bunga..."
+            >
+            <button id="hapusCari" type="button">×</button>
+        </div>
 
-    <h2>Galeri Foto Bucket Bunga</h2>
-    
-<div class="pencarian">
+        <select id="pilihKategori">
+            <option value="semua">Semua Kategori</option>
+        </select>
 
-    <button id="tombolCari" type="button">
-        🔍
-    </button>
+        <form id="formPesanan">
 
-    <input
-        type="text"
-        id="cariProduk"
-        placeholder="Cari jenis buket bunga..."
-    >
-
-    <button id="hapusCari" type="button">
-        ×
-    </button>
-
-</div>
+            <div id="galeri" class="galeri">
+                Memuat produk...
+            </div>
 
 
+        <div class="request-pesanan">
 
-    
-<div class="galeri">
-    <div class="produk">
-        <img src="bucket (1).jpeg" width="300">
-        <p>Bucket Bunga Mawar</p>
-    </div>
+            <h3>Request Pesanan 🌷</h3>
 
-    <div class="produk">
-        <img src="bucket (2).jpeg" width="300">
-        <p>Bucket Bunga Lily</p>
-    </div>
+            <p>
+                Punya permintaan khusus?
+                Tuliskan di sini!
+            </p>
 
-    <div class="produk">
-        <img src="bucket (3).jpeg" width="300">
-        <p>Bucket Bunga Tulip</p>
-    </div>
+            <textarea
+                id="requestPesanan"
+                placeholder="Contoh: Saya ingin pita warna biru, ditambahkan kartu ucapan, atau request lainnya..."
+                rows="5"
+            ></textarea>
 
-    <div class="produk">
-        <img src="bucket (4).jpeg" width="300">
-        <p>Bucket Bunga Matahari</p>
-    </div>
-</div>
+        </div>
 
 
-<script src="script.js"></script>
+            <button type="submit" class="tombol-pesan">
+                Kirim Pesanan ke WhatsApp
+            </button>
+
+        </form>
+
+    </main>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
