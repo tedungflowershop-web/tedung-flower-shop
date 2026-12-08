@@ -1,17 +1,19 @@
 
 const NOMOR_WA = "6285963105399";
 
+const ALAMAT_WEBSITE =
+    "https://tedungflowershop-web.github.io/tedungflowershop/";
 const galeri = document.getElementById("galeri");
 const kolomCari = document.getElementById("cariProduk");
 const pilihKategori = document.getElementById("pilihKategori");
 const hapusCari = document.getElementById("hapusCari");
 const formPesanan = document.getElementById("formPesanan");
+const requestPesanan = document.getElementById("requestPesanan");
 
 let semuaProduk = [];
 
 // Mengambil data produk
 async function muatProduk() {
-
     try {
         const response = await fetch("products.json");
 
@@ -33,31 +35,26 @@ async function muatProduk() {
 
 // Membuat kategori secara otomatis
 function buatKategori() {
-
     const kategori = [
         ...new Set(semuaProduk.map(p => p.category))
     ];
 
     kategori.forEach(function(jenis) {
-
         const option = document.createElement("option");
 
         option.value = jenis;
         option.textContent = jenis;
 
         pilihKategori.appendChild(option);
-
     });
 }
 
 // Menampilkan produk
 function tampilkanProduk() {
-
     const kataKunci = kolomCari.value.toLowerCase();
     const jenis = pilihKategori.value;
 
     const hasil = semuaProduk.filter(function(p) {
-
         const cocokNama =
             p.name.toLowerCase().includes(kataKunci);
 
@@ -65,7 +62,6 @@ function tampilkanProduk() {
             jenis === "semua" || p.category === jenis;
 
         return cocokNama && cocokKategori;
-
     });
 
     galeri.innerHTML = "";
@@ -76,7 +72,6 @@ function tampilkanProduk() {
     }
 
     hasil.forEach(function(p) {
-
         const kartu = document.createElement("div");
 
         kartu.className = "produk-card";
@@ -91,7 +86,6 @@ function tampilkanProduk() {
             </p>
 
             <div class="pilihan">
-
                 <label>
                     <input
                         type="checkbox"
@@ -108,14 +102,11 @@ function tampilkanProduk() {
                     value="1"
                     aria-label="Jumlah ${p.name}"
                 >
-
             </div>
         `;
 
         galeri.appendChild(kartu);
-
     });
-
 }
 
 // Pencarian
@@ -126,33 +117,28 @@ pilihKategori.addEventListener("change", tampilkanProduk);
 
 // Hapus pencarian
 hapusCari.addEventListener("click", function() {
-
     kolomCari.value = "";
     tampilkanProduk();
-
 });
 
 // Mengirim pesanan ke WhatsApp
 formPesanan.addEventListener("submit", function(event) {
-
     event.preventDefault();
 
-    const pilihan = document.querySelectorAll(
-        ".produk-card"
-    );
+    const pilihan = document.querySelectorAll(".produk-card");
 
     let daftarPesanan = [];
     let total = 0;
 
     pilihan.forEach(function(kartu) {
-
         const checkbox = kartu.querySelector(".pilih-produk");
 
         if (checkbox.checked) {
-
             const produk = semuaProduk.find(
                 p => String(p.id) === checkbox.value
             );
+
+            if (!produk) return;
 
             const jumlah = Math.max(
                 1,
@@ -165,7 +151,7 @@ formPesanan.addEventListener("submit", function(event) {
 
             const linkFoto = new URL(
                 produk.image,
-                window.location.href
+                ALAMAT_WEBSITE
             ).href;
 
             daftarPesanan.push(
@@ -175,39 +161,38 @@ formPesanan.addEventListener("submit", function(event) {
                 `Subtotal: Rp${subtotal.toLocaleString("id-ID")}\n` +
                 `Foto produk: ${linkFoto}`
             );
-
         }
-
     });
 
     if (daftarPesanan.length === 0) {
-
         alert("Silakan pilih minimal satu produk!");
-
         return;
     }
 
-    
-const catatan = requestPesanan.value.trim();
+    const catatan = requestPesanan.value.trim();
 
-const pesan =
-    "Halo Tedung Flower Shop! 🌸\n\n" +
-    "Saya ingin memesan:\n\n" +
-    daftarPesanan.join("\n\n") +
-    "\n\n----------------------\n" +
-    `TOTAL: Rp${total.toLocaleString("id-ID")}\n\n` +
-    "REQUEST KHUSUS:\n" +
-    (catatan || "Tidak ada request khusus") +
-    "\n\nTerima kasih!";
+    const pesan =
+        "Halo Tedung Flower Shop! 🌸\n\n" +
+        "Saya ingin memesan:\n\n" +
+        daftarPesanan.join("\n\n") +
+        "\n\n----------------------\n" +
+        `TOTAL: Rp${total.toLocaleString("id-ID")}\n\n` +
+        "REQUEST KHUSUS:\n" +
+        (catatan || "Tidak ada request khusus") +
+        "\n\nTerima kasih!";
 
-const linkWA =
-    "https://wa.me/" + NOMOR_WA +
-    "?text=" + encodeURIComponent(pesan);
+    const linkWA =
+        "https://wa.me/" + NOMOR_WA +
+        "?text=" + encodeURIComponent(pesan);
 
-window.open(linkWA, "_blank");
-const requestPesanan =
-    document.getElementById("requestPesanan");
+    window.location.href = linkWA;
 
+    const ALAMAT_WEBSITE =
+    "https://tedungflowershop-web.github.io/tedungflowershop/";
+    const linkFoto = new URL(
+    produk.image,
+    ALAMAT_WEBSITE
+    ).href;
 });
 
 // Jalankan website

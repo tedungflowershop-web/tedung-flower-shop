@@ -1,149 +1,39 @@
 
-/* Pengaturan halaman */
-body {
-    margin: 0;
-    padding: 15px;
-    text-align: center;
-    font-family: Arial, sans-serif;
-    background-color: #fff0f5;
+/* PENGATURAN HALAMAN */
+* {
     box-sizing: border-box;
 }
 
-/* Galeri foto */
-.galeri {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    width: 100%;
-    max-width: 700px;
-    margin: 20px auto;
-}
-
-/* Ukuran foto */
-.galeri img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 12px;
-    display: block;
-}
-
-/* Tampilan HP */
-@media (max-width: 480px) {
-    .galeri {
-        grid-template-columns: 1fr;
-    }
-
-    .galeri img {
-        height: auto;
-        aspect-ratio: 1 / 1;
-    }
-}
-
-.pencarian {
-    width: 100%;
-    max-width: 500px;
-    margin: 25px auto;
-    padding: 0 10px;
-}
-
-.pencarian input {
-    width: 100%;
-    padding: 14px;
-    border: 2px solid #e8a1b5;
-    border-radius: 25px;
-    font-size: 16px;
-    outline: none;
-}
-
-.pencarian input:focus {
-    border-color: #d45b83;
-}
-
-.pencarian {
-    display: flex;
-    align-items: center;
-    width: 60%;
-    margin: 30px auto;
-    border: 2px solid #d45b87;
-    border-radius: 30px;
-    background: white;
-    overflow: hidden;
-}
-
-.pencarian input {
-    flex: 1;
-    padding: 15px;
-    border: none;
-    outline: none;
-    font-size: 16px;
-}
-
-.pencarian button {
-    border: none;
-    background: white;
-    color: #d45b87;
-    font-size: 24px;
-    padding: 8px 15px;
-    cursor: pointer;
-}
-
-.pencarian button:hover {
-    background: #ffe0eb;
-}
-
-@media (max-width: 600px) {
-    .pencarian {
-        width: 90%;
-    }
-}
-
-.kategori {
-    margin: 20px auto;
-    text-align: center;
-}
-
-.kategori label {
-    display: block;
-    margin-bottom: 10px;
-    font-weight: bold;
-}
-
-.kategori select {
-    padding: 12px;
-    width: 60%;
-    border: 2px solid #d45b87;
-    border-radius: 20px;
-    font-size: 16px;
-    background: white;
-}
-
-@media (max-width: 600px) {
-    .kategori select {
-        width: 90%;
-    }
-}
-
 body {
-    background: #fff0f5;
+    margin: 0;
+    padding: 0;
     font-family: Arial, sans-serif;
     text-align: center;
-    margin: 0;
+    background: #fff0f5;
 }
 
+/* HEADER */
 header {
     padding: 25px;
     background: #f8c8dc;
 }
 
+header h1 {
+    color: #9c315b;
+}
+
+/* KONTEN UTAMA */
 main {
     max-width: 1100px;
     margin: auto;
     padding: 20px;
 }
 
+/* PENCARIAN */
 .pencarian {
     display: flex;
+    align-items: center;
+    width: 90%;
     max-width: 600px;
     margin: 20px auto;
     background: white;
@@ -161,15 +51,24 @@ main {
     font-size: 16px;
 }
 
+.pencarian input:focus {
+    border-color: #d45b83;
+}
+
 .pencarian button {
     border: none;
     background: white;
     color: #d45b87;
     font-size: 25px;
-    padding: 0 18px;
+    padding: 8px 18px;
     cursor: pointer;
 }
 
+.pencarian button:hover {
+    background: #ffe0eb;
+}
+
+/* KATEGORI */
 #pilihKategori {
     padding: 12px;
     width: 90%;
@@ -177,16 +76,21 @@ main {
     border: 2px solid #d45b87;
     border-radius: 20px;
     background: white;
+    font-size: 16px;
     margin-bottom: 25px;
 }
 
+/* GALERI PRODUK */
 .galeri {
     display: grid;
     grid-template-columns:
         repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
+    width: 100%;
+    margin: 20px auto;
 }
 
+/* KARTU PRODUK */
 .produk-card {
     background: white;
     padding: 15px;
@@ -210,6 +114,7 @@ main {
     font-weight: bold;
 }
 
+/* PILIH PRODUK DAN JUMLAH */
 .pilihan {
     display: flex;
     justify-content: center;
@@ -223,6 +128,30 @@ main {
     padding: 7px;
 }
 
+/* REQUEST PESANAN */
+.request-pesanan {
+    max-width: 600px;
+    margin: 25px auto;
+    text-align: left;
+}
+
+.request-pesanan h3 {
+    color: #9c315b;
+}
+
+.request-pesanan textarea {
+    width: 100%;
+    min-height: 100px;
+    box-sizing: border-box;
+    padding: 15px;
+    border: 2px solid #d45b87;
+    border-radius: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    resize: vertical;
+}
+
+/* TOMBOL WHATSAPP */
 .tombol-pesan {
     margin: 30px auto;
     padding: 15px 25px;
@@ -239,9 +168,11 @@ main {
     background: #1da851;
 }
 
+/* TAMPILAN HP */
 @media (max-width: 600px) {
     .galeri {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
@@ -256,25 +187,8 @@ main {
     .produk-card h3 {
         font-size: 14px;
     }
+
+    .pencarian {
+        width: 100%;
+    }
 }
-
-.request-pesanan {
-    max-width: 600px;
-    margin: 25px auto;
-    text-align: left;
-}
-
-.request-pesanan textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 15px;
-    border: 2px solid #d45b87;
-    border-radius: 12px;
-    font-family: Arial, sans-serif;
-    font-size: 15px;
-    resize: vertical;
-}
-
-
-
-

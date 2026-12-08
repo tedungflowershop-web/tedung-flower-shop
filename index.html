@@ -23,43 +23,45 @@
 
         <h2>Katalog Produk</h2>
 
+        <!-- Pencarian produk -->
         <div class="pencarian">
             <input
                 type="text"
                 id="cariProduk"
                 placeholder="Cari nama bunga..."
             >
+
             <button id="hapusCari" type="button">×</button>
         </div>
 
+        <!-- Filter kategori -->
         <select id="pilihKategori">
             <option value="semua">Semua Kategori</option>
         </select>
 
+        <!-- Form pesanan -->
         <form id="formPesanan">
 
             <div id="galeri" class="galeri">
                 Memuat produk...
             </div>
 
+            <!-- Request khusus -->
+            <div class="request-pesanan">
 
-        <div class="request-pesanan">
+                <h3>Request Pesanan 🌷</h3>
 
-            <h3>Request Pesanan 🌷</h3>
+                <p>
+                    Punya permintaan khusus?
+                    Tuliskan di sini!
+                </p>
 
-            <p>
-                Punya permintaan khusus?
-                Tuliskan di sini!
-            </p>
+                <textarea
+                    id="requestPesanan"
+                    placeholder="Tulis request khusus kamu..."
+                ></textarea>
 
-            <textarea
-                id="requestPesanan"
-                placeholder="Contoh: Saya ingin pita warna biru, ditambahkan kartu ucapan, atau request lainnya..."
-                rows="5"
-            ></textarea>
-
-        </div>
-
+            </div>
 
             <button type="submit" class="tombol-pesan">
                 Kirim Pesanan ke WhatsApp
